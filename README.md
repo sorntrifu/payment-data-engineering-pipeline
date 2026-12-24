@@ -15,6 +15,22 @@ This project simulates a payment processing data platform. It processes relation
 
 The pipeline ingests raw CSV files, applies data cleaning and validation rules, handles duplicates and invalid records, and produces analytical datasets for business reporting.
 
+## How to Run the Project
+
+This project runs on Databricks Free Edition.
+
+To set up and execute the complete ETL pipeline, follow the detailed instructions:
+
+[Project Run Instructions](docs/run_instructions.md)
+
+The guide covers:
+- Databricks environment setup.
+- Notebook import and configuration.
+- Source CSV file upload.
+- Bronze, Silver and Gold layer preparation.
+- Complete pipeline execution.
+- Expected analytical outputs.
+
 ## Architecture
 
 The project follows the Medallion Architecture:
