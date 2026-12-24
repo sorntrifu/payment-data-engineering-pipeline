@@ -90,6 +90,7 @@ Interactive Databricks AI/BI dashboards provide insights into:
 
 ## Project Structure
 
+```text
 payment-data-engineering-pipeline/
 ├── notebooks/
 ├── data/
@@ -97,7 +98,7 @@ payment-data-engineering-pipeline/
 ├── screenshots/
 ├── .gitignore
 └── README.md
-
+```
 
 ## Project Status
 
