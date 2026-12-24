@@ -6,7 +6,7 @@ The Payment Data Engineering Pipeline follows the Medallion Architecture, organi
 
 ## Data Flow
 
-```mermaids
+```mermaid
 flowchart TD
     A[Raw CSV Files] --> B[Bronze Layer]
     B --> C[Silver Layer]
