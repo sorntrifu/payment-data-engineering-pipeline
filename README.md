@@ -56,11 +56,32 @@ The pipeline consists of five Databricks notebooks:
 
 | Notebook | Description |
 |---|---|
+| `00_weekly_change_detection` | Detects source file changes using SHA-256 checksums and conditionally triggers the ETL pipeline |
 | `01_bronze_ingestion` | Raw data ingestion |
 | `02_silver_transformation` | Data cleaning and validation |
 | `03_gold_analytics` | Analytical data modeling |
 | `04_data_quality_reporting` | Data quality monitoring and reporting |
 | `05_pipeline_orchestration` | Sequential notebook orchestration |
+
+## Automated Weekly Execution
+
+The pipeline supports automated weekly execution through Databricks Lakeflow Jobs.
+
+A dedicated Python notebook, `00_weekly_change_detection`, checks the six source CSV files using SHA-256 checksums and compares them against the previously processed file manifest stored in:
+
+`payment_catalog.bronze.source_file_manifest`
+
+The execution logic is:
+
+1. Calculate SHA-256 checksums for all expected source files.
+2. Compare the current checksums with the stored manifest.
+3. Skip ETL execution when no changes are detected.
+4. Trigger `05_pipeline_orchestration` when new or modified source files are detected.
+5. Update the manifest only after successful ETL execution.
+
+The job is configured to run every Sunday at 02:00 (Europe/Vienna) using Databricks Serverless compute.
+
+This approach avoids unnecessary pipeline executions while keeping the analytical datasets synchronized with changes in source data.
 
 ## Gold Layer
 
@@ -110,6 +131,7 @@ Interactive Databricks AI/BI dashboards provide insights into:
 ```text
 payment-data-engineering-pipeline/
 ├── notebooks/
+│   ├── 00_weekly_change_detection.py
 │   ├── 01_bronze_ingestion.py
 │   ├── 02_silver_transformation.py
 │   ├── 03_gold_analytics.py
