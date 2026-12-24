@@ -6,20 +6,38 @@ The Payment Data Engineering Pipeline follows the Medallion Architecture, organi
 
 ## Data Flow
 
+
 ```mermaid
 flowchart TD
-    A[Raw CSV Files] --> B[Bronze Layer]
-    B --> C[Silver Layer]
-    C --> D[Gold Layer]
-    D --> E[Databricks AI/BI Dashboards]
+    A[Weekly Databricks Job<br/>Sunday 02:00] --> B[00_weekly_change_detection]
+    B --> C{Source files changed?}
 
-    C --> F[Rejected Records]
-    C --> G[Duplicate Records]
+    C -->|No| D[Skip ETL execution]
+    C -->|Yes| E[05_pipeline_orchestration]
 
-    F --> H[Data Quality Reporting]
-    G --> H
-    D --> H
+    E --> F[01_bronze_ingestion]
+    F --> G[Bronze Layer]
+    G --> H[02_silver_transformation]
+    H --> I[Silver Layer]
+
+    I --> J[Clean and Valid Records]
+    I --> K[Rejected Records]
+    I --> L[Duplicate Records]
+
+    J --> M[03_gold_analytics]
+    M --> N[Gold Layer]
+
+    N --> O[Databricks AI/BI Dashboards]
+    K --> P[04_data_quality_reporting]
+    L --> P
+    N --> P
+    P --> Q[Data Quality Reporting]
+
+    Q --> R[Source File Manifest Updated]
+    O --> R
+    R -.-> B
 ```
+
 
 ## Layer Responsibilities
 
