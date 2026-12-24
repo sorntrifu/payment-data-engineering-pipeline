@@ -88,17 +88,32 @@ Interactive Databricks AI/BI dashboards provide insights into:
 - Databricks AI/BI Dashboards
 - Git and GitHub
 
+
 ## Project Structure
 
 ```text
 payment-data-engineering-pipeline/
 ├── notebooks/
+│   ├── 01_bronze_ingestion.py
+│   ├── 02_silver_transformation.py
+│   ├── 03_gold_analytics.py
+│   ├── 04_data_quality_reporting.py
+│   └── 05_pipeline_orchestration.py
 ├── data/
+│   ├── customers.csv
+│   ├── accounts.csv
+│   ├── cards.csv
+│   ├── merchants.csv
+│   ├── authorizations.csv
+│   └── transactions.csv
 ├── docs/
+│   └── architecture.md
 ├── screenshots/
+│   └── payments-overview-dashboard.png
 ├── .gitignore
 └── README.md
 ```
+
 
 ## Project Status
 
